@@ -1,0 +1,486 @@
+{
+ "documents": [
+  {
+   "path": "input/simple-rag-brief.md",
+   "role": "scope",
+   "kind": "requirements",
+   "why": "The client's brief: purpose, the seven things the app does, limits, done means, out of scope."
+  },
+  {
+   "path": "input/simple-rag-design.md",
+   "role": "scope",
+   "kind": "design-system",
+   "why": "The 'RAG Arcade' UI design: colours, type, layout, the six levels, components, motion, accessibility, and the Jev reranker call. The brief says the UI follows it."
+  }
+ ],
+ "questions": [
+  {
+   "id": "SQ-001",
+   "text": "The brief says the chat model is 'an OpenAI chat model' without naming it; the design gives none either. Which model should be used, or should it be a setting?",
+   "source": "input/simple-rag-brief.md",
+   "answer": "4.1",
+   "status": "answered",
+   "applied": "Chat model is gpt-4.1 (IN-006, WAY-014)."
+  },
+  {
+   "id": "SQ-002",
+   "text": "Design Level 3 adds a 2-D scatter map and Level 6 a REPLAY THE RUN strip, which the brief's seven steps do not list. They are kept in scope because the brief says the UI follows the design. Please confirm.",
+   "source": "input/simple-rag-design.md",
+   "answer": "not required",
+   "status": "answered",
+   "applied": "Scatter map and REPLAY THE RUN strip are not required: removed from IN-020 and IN-024, listed as OUT-006 and OUT-007."
+  }
+ ],
+ "in": [
+  {
+   "id": "IN-001",
+   "what": "Upload documents: PDF, .docx, .md, .txt; show name, type, size, characters extracted; unreadable file says why",
+   "source": "input/simple-rag-brief.md",
+   "quote": "1. **Upload documents.** PDF, Word (.docx), Markdown (.md) and plain text (.txt). Show each document's name, type, size and how many characters of text were extracted. A file that cannot be read says why.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-002",
+   "what": "Split into chunks (default about 500 tokens, 50 overlap, both adjustable); show chunks, sizes and origin (document, page or heading)",
+   "source": "input/simple-rag-brief.md",
+   "quote": "Cut each document's text into chunks (default about 500 tokens with 50 tokens of overlap; both adjustable). Show the chunks, their sizes and where each came from (document, page or heading).",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-003",
+   "what": "Embed every chunk with OpenAI text-embedding-3-small, store with the chunk; show chunks embedded and cost",
+   "source": "input/simple-rag-brief.md",
+   "quote": "Make an embedding ... for every chunk with OpenAI `text-embedding-3-small`, and store it with the chunk. Show how many chunks were embedded and what it cost.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-004",
+   "what": "Ask a question; retrieve three ways side by side: BM25, vector (cosine), hybrid (RRF); top 10 each with scores (CF-001: lanes show top 10)",
+   "source": "input/simple-rag-brief.md",
+   "quote": "Each list shows the top 10 chunks with their scores, so the learner sees where the methods agree and differ.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-005",
+   "what": "Rerank the hybrid list with Jev (TypeSafe); show old rank, new rank, relevance level",
+   "source": "input/simple-rag-brief.md",
+   "quote": "Re-score the hybrid list with **Jev**, TypeSafe's hosted reranker ... and show how the order changed: old rank, new rank, relevance level.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-006",
+   "what": "Answer: question plus top 5 reranked chunks (top 5 of all 20 reranked) to the OpenAI chat model gpt-4.1; answer with each statement linked to its source chunk",
+   "source": "input/simple-rag-brief.md",
+   "quote": "Send the question and the top 5 reranked chunks to an OpenAI chat model and show the answer, with each statement linked to the chunk it came from.",
+   "last_seen": "2026-12-01-2",
+   "decision": "SQ-001 answer \"4.1\"; CF-001 answer \"go ahead with default\""
+  },
+  {
+   "id": "IN-007",
+   "what": "Explain: a short 'how it works' page per step (upload, chunk, embed, retrieve, rerank, answer), plain words, small diagram, linked from the step's screen",
+   "source": "input/simple-rag-brief.md",
+   "quote": "A short \"how it works\" page for each step (upload, chunk, embed, retrieve, rerank, answer), in plain words with a small diagram, linked from that step's screen.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-008",
+   "what": "Limits: up to 50 documents, 20 MB each",
+   "source": "input/simple-rag-brief.md",
+   "quote": "**Small:** up to 50 documents, 20 MB each.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-009",
+   "what": "Runs on an 8 GB laptop, no GPU",
+   "source": "input/simple-rag-brief.md",
+   "quote": "**Laptop-sized:** runs on a computer with 8 GB of memory, no GPU.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-010",
+   "what": "Python backend, simple web page, one local database for chunks and embeddings, runs in Docker",
+   "source": "input/simple-rag-brief.md",
+   "quote": "**Simple stack:** a Python backend, a simple web page, one local database (SQLite or Postgres with pgvector) for chunks and embeddings. Runs in Docker.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-011",
+   "what": "OpenAI and TypeSafe API keys from the environment only; without the TypeSafe key rerank says so and keeps the hybrid order",
+   "source": "input/simple-rag-brief.md",
+   "quote": "Without the TypeSafe key the rerank step says so and keeps the hybrid order.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-012",
+   "what": "UI follows the RAG Arcade design",
+   "source": "input/simple-rag-brief.md",
+   "quote": "**Look:** the UI follows `simple-rag-design.md` (\"RAG Arcade\").",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-013",
+   "what": "Done means: one screen shows chunks, each retriever's hits and scores, the reranked list with order change, and the answer with its chunks",
+   "source": "input/simple-rag-brief.md",
+   "quote": "A learner uploads a PDF and a .docx, asks a question about them, and sees on one screen:",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-014",
+   "what": "Design, theme: dark default, light theme, toggle in top bar following the computer's setting",
+   "source": "input/simple-rag-design.md",
+   "quote": "A light theme (\"arcade by daylight\") is provided for people who need it; the toggle sits in the top bar and follows the computer's setting by default.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-015",
+   "what": "Design, colour and type system: tokens, fixed colour per retriever (pink BM25, cyan vector, lime hybrid, amber referee, violet answer), fonts and sizes",
+   "source": "input/simple-rag-design.md",
+   "quote": "Each retriever keeps **its colour everywhere** (pink BM25, cyan vector, lime hybrid)",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-016",
+   "what": "Design, layout: top bar (logo, six level tabs, document counter, theme toggle); each level has header strip, play area, collapsible HOW IT WORKS drawer; phone layout from 400px",
+   "source": "input/simple-rag-design.md",
+   "quote": "Every level screen** has the same three parts:",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-017",
+   "what": "Design, level tabs 1 LOAD to 6 HIGH SCORE; done levels checked; levels open in any order once inputs exist; a locked level says what it waits for",
+   "source": "input/simple-rag-design.md",
+   "quote": "Levels can be visited in any order once their inputs exist; a locked level says what it is waiting for.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-018",
+   "what": "Design, Level 1 LOAD: cassette-slot drop zone, cassette cards with type badge, size, characters, pages; red reason label; counter 'n / 50 TAPES'; 20 MB limit shown before upload",
+   "source": "input/simple-rag-design.md",
+   "quote": "Counter \"7 / 50 TAPES\", the 20 MB limit shown before upload, not after.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-019",
+   "what": "Design, Level 2 CHOP: chunk size and overlap sliders re-chop live with new count; strip of chunk blocks with overlap band; click opens chunk (text, id, tokens, source)",
+   "source": "input/simple-rag-design.md",
+   "quote": "Changing them re-chops live (debounced) and shows the new chunk count.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-020",
+   "what": "Design, Level 3 EMBED: power-meter progress with chunks, tokens and cost (the 2-D scatter map is not required, see OUT-006)",
+   "source": "input/simple-rag-design.md",
+   "quote": "A small **2-D scatter map** of the chunk embeddings (reduced to two dimensions), dots coloured by document",
+   "last_seen": "2026-12-01-2",
+   "decision": "SQ-002 answer \"not required\""
+  },
+  {
+   "id": "IN-021",
+   "what": "Design, Level 4 RACE: name-entry question box with PRESS START; three player lanes top 10 with rank, id, first line, score bar; shared-chunk star marker with hover highlight; note that score scales differ",
+   "source": "input/simple-rag-design.md",
+   "quote": "The same chunk found by more than one player gets a **shared marker**",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-022",
+   "what": "Design, Level 5 REFEREE: hybrid list left, Jev list right, lines joining old and new position, green up / red down arrows with places moved, four-level graded relevance bar, VAR box (candidates sent, time, tokens billed) (CF-001: hybrid list of the 20 sent against the 20 reranked)",
+   "source": "input/simple-rag-design.md",
+   "quote": "A \"VAR\" box (the referee's notes): how many candidates were sent, the time Jev took, the tokens billed.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-023",
+   "what": "Design, Level 5 failure state: when Jev cannot be reached, say so plainly, show hybrid order unchanged, next level still works",
+   "source": "input/simple-rag-design.md",
+   "quote": "When Jev cannot be reached (no key, offline): the level says so plainly, shows the hybrid order unchanged, and the next level still works.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-024",
+   "what": "Design, Level 6 HIGH SCORE: answer in a calm reading panel with numbered source tags that scroll to and flash the chunk; the top 5 winning chunks as cards (rank, source, Jev level) (the REPLAY THE RUN strip is not required, see OUT-007)",
+   "source": "input/simple-rag-design.md",
+   "quote": "A **\"REPLAY THE RUN\" strip**: the whole path of this question in one line",
+   "last_seen": "2026-12-01-2",
+   "decision": "SQ-002 answer \"not required\""
+  },
+  {
+   "id": "IN-025",
+   "what": "Design, per-level HOW IT WORKS content including the prompt sent to the model shown in mono",
+   "source": "input/simple-rag-design.md",
+   "quote": "what the model was actually sent (the prompt, shown in mono), and why the answer is grounded.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-026",
+   "what": "Design, components: buttons, cards, score bars, badges, toasts ('LEVEL CLEARED'), empty states naming what to do first",
+   "source": "input/simple-rag-design.md",
+   "quote": "**Empty states:** every level says what to do first, in one sentence with an arrow to the level that unlocks it",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-027",
+   "what": "Design, motion: only level-cleared toast, rerank lines, power meter, chunk blocks; static grid and glows; optional 'arcade sounds' switch, off by default",
+   "source": "input/simple-rag-design.md",
+   "quote": "an optional \"arcade sounds\" switch in the top bar (off), for a coin chime on \"LEVEL CLEARED\".",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-028",
+   "what": "Design, accessibility: label plus icon for every player colour, keyboard reach with visible focus ring, body text 16px minimum, contrast ratios",
+   "source": "input/simple-rag-design.md",
+   "quote": "Keyboard: the level tabs, sliders, lanes and source tags all reachable with Tab, with a visible 2px violet focus ring.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-029",
+   "what": "Design, Jev call: one POST to https://api.typesafe.ai/v1/systemone per question, model jev-latest, one score question per candidate, four graded levels, score/3 for 0-1 relevance, usage shown",
+   "source": "input/simple-rag-design.md",
+   "quote": "one `POST https://api.typesafe.ai/v1/systemone` per question",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "IN-030",
+   "what": "Design, Jev candidates: hybrid top 20, each text capped at about 2,000 characters",
+   "source": "input/simple-rag-design.md",
+   "quote": "the hybrid top 20, each text capped at about 2,000 characters.",
+   "last_seen": "2026-12-01-2",
+   "decision": "CF-001 answer \"go ahead with default\": all 20 go to Jev and all 20 are reranked"
+  },
+  {
+   "id": "IN-031",
+   "what": "Design, Jev failure: time out after 60 s, retry up to 3 times with short back-off, then fall back to hybrid order and say so on screen, never silently",
+   "source": "input/simple-rag-design.md",
+   "quote": "time out after 60 s, retry up to 3 times with a short back-off, then fall back to the hybrid order and say so on screen (never silently).",
+   "last_seen": "2026-12-01-2"
+  }
+ ],
+ "out": [
+  {
+   "id": "OUT-001",
+   "what": "User accounts",
+   "source": "input/simple-rag-brief.md",
+   "quote": "User accounts, sharing, scanned PDFs (images without a text layer), other file types, other model providers.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "OUT-002",
+   "what": "Sharing",
+   "source": "input/simple-rag-brief.md",
+   "quote": "User accounts, sharing, scanned PDFs (images without a text layer), other file types, other model providers.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "OUT-003",
+   "what": "Scanned PDFs (images without a text layer)",
+   "source": "input/simple-rag-brief.md",
+   "quote": "User accounts, sharing, scanned PDFs (images without a text layer), other file types, other model providers.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "OUT-004",
+   "what": "File types other than PDF, .docx, .md, .txt",
+   "source": "input/simple-rag-brief.md",
+   "quote": "User accounts, sharing, scanned PDFs (images without a text layer), other file types, other model providers.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "OUT-005",
+   "what": "Other model providers (beyond OpenAI and TypeSafe Jev)",
+   "source": "input/simple-rag-brief.md",
+   "quote": "User accounts, sharing, scanned PDFs (images without a text layer), other file types, other model providers.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "OUT-006",
+   "what": "Scatter map of chunk embeddings (Design Level 3)",
+   "source": "person decision SQ-002 (run 2026-12-01-3); design text in input/simple-rag-design.md",
+   "quote": "Answer to SQ-002: \"not required\"",
+   "last_seen": "2026-12-01-3"
+  },
+  {
+   "id": "OUT-007",
+   "what": "REPLAY THE RUN strip (Design Level 6)",
+   "source": "person decision SQ-002 (run 2026-12-01-3); design text in input/simple-rag-design.md",
+   "quote": "Answer to SQ-002: \"not required\"",
+   "last_seen": "2026-12-01-3"
+  }
+ ],
+ "client_way": [
+  {
+   "id": "WAY-001",
+   "case": "Who uses it",
+   "how": "One user, alone on their own computer: no sign-in, no sharing.",
+   "source": "input/simple-rag-brief.md",
+   "quote": "A developer learning RAG, alone on their own computer. One user, no sign-in, no sharing.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "WAY-002",
+   "case": "Teaching purpose",
+   "how": "Every step shows what it did and why; the learner sees how an answer came about, not just the answer.",
+   "source": "input/simple-rag-brief.md",
+   "quote": "Every step in the app shows what it did and why, so a learner sees how an answer came about, not just the answer.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "WAY-003",
+   "case": "API keys",
+   "how": "OpenAI and TypeSafe keys come from the environment, never from code or the screen.",
+   "source": "input/simple-rag-brief.md",
+   "quote": "come from the environment, never from the code or the screen.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "WAY-004",
+   "case": "TypeSafe key missing",
+   "how": "Rerank says so and keeps the hybrid order.",
+   "source": "input/simple-rag-brief.md",
+   "quote": "Without the TypeSafe key the rerank step says so and keeps the hybrid order.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "WAY-005",
+   "case": "File cannot be read",
+   "how": "The app says why (e.g. 'no text layer: this PDF is a scan').",
+   "source": "input/simple-rag-design.md",
+   "quote": "A file that could not be read shows a red label with the reason",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "WAY-006",
+   "case": "Heavy local models",
+   "how": "None: no PyTorch, no sentence-transformers, no large local models; the reranker is hosted.",
+   "source": "input/simple-rag-brief.md",
+   "quote": "No PyTorch, no sentence-transformers, no large local models.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "WAY-007",
+   "case": "Neon vs content",
+   "how": "Text a learner must read sits on calm panels with normal contrast; glow only for headings, borders, scores, buttons.",
+   "source": "input/simple-rag-design.md",
+   "quote": "**the neon is the frame, never the content.**",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "WAY-008",
+   "case": "Colour never the only signal",
+   "how": "Each player colour also has a label and an icon.",
+   "source": "input/simple-rag-design.md",
+   "quote": "colour is never the only signal (each also has a label and an icon).",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "WAY-009",
+   "case": "Scores shown as they are",
+   "how": "BM25 raw, cosine 0 to 1, RRF, with a note that the scales differ.",
+   "source": "input/simple-rag-design.md",
+   "quote": "Scores are shown as they really are (BM25 raw, cosine 0 to 1, RRF), with a note that the three scales differ.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "WAY-010",
+   "case": "Jev failure",
+   "how": "Never silent: fall back to hybrid order and say so on screen.",
+   "source": "input/simple-rag-design.md",
+   "quote": "say so on screen (never silently).",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "WAY-011",
+   "case": "Reranker output",
+   "how": "Sort by graded relevance (score 0 to 3, divide by 3 for 0-1).",
+   "source": "input/simple-rag-design.md",
+   "quote": "divide by 3 for a 0-1 relevance;",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "WAY-012",
+   "case": "Reduced motion",
+   "how": "prefers-reduced-motion turns all movement into instant changes.",
+   "source": "input/simple-rag-design.md",
+   "quote": "`prefers-reduced-motion: reduce` turns all movement into instant changes.",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "WAY-013",
+   "case": "Sound",
+   "how": "No sound by default.",
+   "source": "input/simple-rag-design.md",
+   "quote": "No sound by default",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "WAY-014",
+   "case": "Chat model for the answer",
+   "how": "The answer step uses the OpenAI chat model gpt-4.1.",
+   "source": "person decision SQ-001 (run 2026-12-01-3)",
+   "quote": "Answer to SQ-001: \"4.1\"",
+   "last_seen": "2026-12-01-3"
+  },
+  {
+   "id": "WAY-015",
+   "case": "How many chunks at each retrieval step",
+   "how": "Each retriever lane shows its top 10; the hybrid top 20 go to Jev; the top 5 of all 20 reranked go to the answer.",
+   "source": "person decision CF-001 (run 2026-12-01-3); input/simple-rag-brief.md; input/simple-rag-design.md",
+   "quote": "Answer to CF-001: \"go ahead with default\"",
+   "last_seen": "2026-12-01-3"
+  }
+ ],
+ "use_cases": [
+  {
+   "id": "UC-001",
+   "title": "Learner uploads a PDF and a .docx, asks a question about them, and sees chunks, each retriever's hits with scores (BM25, vector, hybrid), the reranked list with order change, and the answer with its chunks, on one screen",
+   "source": "input/simple-rag-brief.md",
+   "last_seen": "2026-12-01-2"
+  }
+ ],
+ "design_notes": [
+  {
+   "id": "DN-001",
+   "what": "Database choice left open: SQLite or Postgres with pgvector",
+   "source": "input/simple-rag-brief.md",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "DN-002",
+   "what": "Python backend; simple web page; runs in Docker",
+   "source": "input/simple-rag-brief.md",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "DN-003",
+   "what": "Embeddings reduced to two dimensions for the scatter map (method not named) - no longer needed: the scatter map is not required (SQ-002)",
+   "source": "input/simple-rag-design.md",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "DN-004",
+   "what": "Chunk size measured in tokens; debounced live re-chop",
+   "source": "input/simple-rag-design.md",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "DN-005",
+   "what": "Jev request body shape (state, candidates, one 'score' question per candidate with four criteria) and response fields answers.c<i>.score and usage",
+   "source": "input/simple-rag-design.md",
+   "last_seen": "2026-12-01-2"
+  },
+  {
+   "id": "DN-006",
+   "what": "Fonts from Google Fonts with system fallbacks",
+   "source": "input/simple-rag-design.md",
+   "last_seen": "2026-12-01-2"
+  }
+ ],
+ "conflicts": [
+  {
+   "id": "CF-001",
+   "between": "simple-rag-brief.md vs simple-rag-design.md",
+   "what": "Brief step 4 shows the top 10 of each retriever and step 5 reranks 'the hybrid list'. Design section 9 sends the hybrid top 20 to Jev, and Level 5 shows the hybrid list on the left. It is unclear whether the screen shows 10 or 20 hybrid rows, and whether the top 5 for the answer come from all 20 reranked. Brief: 'Each list shows the top 10 chunks with their scores'; design: 'the hybrid top 20, each text capped at about 2,000 characters'.",
+   "answer": "go ahead with default",
+   "status": "answered",
+   "resolution": "Default taken from the documents as written: each retriever lane shows the top 10 (brief step 4, design Level 4); the hybrid top 20 is sent to Jev (design section 9); Level 5 shows the hybrid list sent (20) against the reranked list; the top 5 for the answer are the top 5 of all 20 reranked (brief step 6, design Level 6)."
+  }
+ ]
+}

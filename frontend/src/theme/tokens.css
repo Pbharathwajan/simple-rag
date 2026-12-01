@@ -1,0 +1,84 @@
+/* The design's colour and type tokens (simple-rag-design.md §2, §3). Nothing hard-coded elsewhere. */
+
+:root {
+  --bg: #0b0820;
+  --panel: #16112e;
+  --panel-2: #1f1842;
+  --text: #f2eeff;
+  --muted: #a79fd0;
+  --grid: #2a2257;
+  --neon-pink: #ff3ea5;
+  --neon-cyan: #22e4ff;
+  --neon-lime: #b6ff3b;
+  --neon-amber: #ffc23d;
+  --neon-violet: #9b6bff;
+  --danger: #ff5a5f;
+  --on-neon: #0b0820;
+
+  --badge-pdf: #ff5a5f;
+  --badge-docx: #4f8cff;
+  --badge-md: var(--neon-violet);
+  --badge-txt: #9a95b5;
+
+  --font-title: "Bungee", Impact, sans-serif;
+  --font-head: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
+
+  --radius: 12px;
+  --drawer: 360px;
+  --row: 52px;
+  --row-gap: 8px;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f7f3ff;
+  --panel: #ffffff;
+  --panel-2: #eee7ff;
+  --text: #1b1433;
+  --muted: #5b5280;
+  --grid: #dcd2fa;
+  --neon-pink: #d6127a;
+  --neon-cyan: #0a8fa8;
+  --neon-lime: #4e8a00;
+  --neon-amber: #b47800;
+  --neon-violet: #6a3fd6;
+  --danger: #c62828;
+  --on-neon: #ffffff;
+  --badge-pdf: #c62828;
+  --badge-docx: #1f5fd1;
+  --badge-txt: #6b6688;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f7f3ff;
+    --panel: #ffffff;
+    --panel-2: #eee7ff;
+    --text: #1b1433;
+    --muted: #5b5280;
+    --grid: #dcd2fa;
+    --neon-pink: #d6127a;
+    --neon-cyan: #0a8fa8;
+    --neon-lime: #4e8a00;
+    --neon-amber: #b47800;
+    --neon-violet: #6a3fd6;
+    --danger: #c62828;
+    --on-neon: #ffffff;
+    --badge-pdf: #c62828;
+    --badge-docx: #1f5fd1;
+    --badge-txt: #6b6688;
+    color-scheme: light;
+  }
+}
+
+/* Player colours, by role */
+.p-bm25 { --c: var(--neon-pink); }
+.p-vector { --c: var(--neon-cyan); }
+.p-hybrid { --c: var(--neon-lime); }
+.p-referee { --c: var(--neon-amber); }
+.p-answer { --c: var(--neon-violet); }
+.p-danger { --c: var(--danger); }

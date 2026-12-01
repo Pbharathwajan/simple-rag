@@ -1,0 +1,46 @@
+# Simple RAG: three services, all bound to 127.0.0.1 (one user, own computer).
+# Ports are settings: RAG_FRONTEND_PORT, RAG_BACKEND_PORT, RAG_DB_PORT.
+name: ${COMPOSE_PROJECT_NAME:-simple-rag}
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag
+      POSTGRES_DB: rag
+    command: >
+      postgres -c shared_buffers=128MB -c effective_cache_size=256MB
+               -c work_mem=8MB -c maintenance_work_mem=64MB
+    ports: ["127.0.0.1:${RAG_DB_PORT:-5442}:5432"]
+    volumes: [dbdata:/var/lib/postgresql/data]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d rag"]
+      interval: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://rag:rag@db:5432/rag
+      RAG_UPLOAD_DIR: /data/uploads
+      RAG_FAKE_PROVIDERS: ${RAG_FAKE_PROVIDERS:-false}
+    volumes: [uploads:/data/uploads]
+    ports: ["127.0.0.1:${RAG_BACKEND_PORT:-8410}:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+    mem_limit: 768m
+
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:${RAG_FRONTEND_PORT:-4410}:80"]
+    depends_on: [backend]
+    mem_limit: 64m
+
+volumes:
+  dbdata:
+  uploads:
